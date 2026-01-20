@@ -63,11 +63,11 @@ export default function ArchitectPrime() {
               transition={{ duration: 0.5 }}
               className="bg-white/5 border border-white/10 p-8 rounded-3xl backdrop-blur-xl shadow-2xl"
             >
-              <div className="mb-6">
-                <h2 className="text-2xl font-bold mb-2 flex items-center gap-3">
-                  <steps[step].icon className="text-cyan-400" size={24} />
-                  {steps[step].title}
-                </h2>
+               <div className="mb-6">
+                 <h2 className="text-2xl font-bold mb-2 flex items-center gap-3">
+                   {React.createElement(steps[step].icon, { className: "text-cyan-400", size: 24 })}
+                   {steps[step].title}
+                 </h2>
                 <div className="flex gap-2 mb-4">
                   {steps.map((_, i) => (
                     <motion.div
@@ -98,10 +98,10 @@ export default function ArchitectPrime() {
               ) : (
                 <div className="space-y-6">
                   <div className="space-y-4">
-                    {steps.slice(1).map((s, i) => (
-                      <div key={i} className="relative">
-                        <s.icon className="absolute left-4 top-4 text-gray-500" size={16} />
-                        <input
+                     {steps.slice(1).map((s, i) => (
+                       <div key={i} className="relative">
+                         {React.createElement(s.icon, { className: "absolute left-4 top-4 text-gray-500", size: 16 })}
+                         <input
                           className="w-full bg-black/50 border border-white/10 p-4 pl-12 rounded-xl outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 transition-all"
                           placeholder={s.placeholder}
                           onChange={e => setData({...data, [s.key]: e.target.value})}
